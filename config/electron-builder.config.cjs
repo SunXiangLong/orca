@@ -167,6 +167,8 @@ const localBuildVersion =
   isMacRelease || isWinDevChannel || isLinuxDevChannel
     ? undefined
     : process.env.ORCA_LOCAL_BUILD_VERSION
+// 本机只装有当前架构的原生模块。显式 target 会覆盖命令行架构，需在此限定。
+const macTargetArchs = localBuildVersion ? [process.arch] : ['x64', 'arm64']
 const isHourlyChannel = isMacHourly || isWinHourly || isLinuxHourly
 const isAdhocChannel = isMacAdhoc || isWinAdhoc || isLinuxAdhoc
 const devChannelBuildVersion = isHourlyChannel
@@ -936,6 +938,8 @@ module.exports = {
     icon: 'resources/build/icon.icns',
     entitlements: 'resources/build/entitlements.mac.plist',
     entitlementsInherit: 'resources/build/entitlements.mac.plist',
+    // 本地包在生成 DMG 前完成临时签名，避免沿用与打包资源不匹配的 Electron 签名。
+    ...(localBuildVersion ? { identity: '-' } : {}),
     ...(isMacRelease
       ? { sign: resolve(__dirname, './scripts/desktop-distribution/macos/sign-mac-app.mjs') }
       : {}),
@@ -1005,11 +1009,11 @@ module.exports = {
     target: [
       {
         target: 'dmg',
-        arch: ['x64', 'arm64']
+        arch: macTargetArchs
       },
       {
         target: 'zip',
-        arch: ['x64', 'arm64']
+        arch: macTargetArchs
       }
     ]
   },

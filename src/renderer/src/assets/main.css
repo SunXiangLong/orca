@@ -2156,6 +2156,11 @@ body[data-modal-overlay-open]
   background-color: color-mix(in srgb, var(--worktree-sidebar) 52%, transparent);
 }
 
+/* 欢迎页独立于聊天，右栏外层已有遮罩，内层不再用实色覆盖整窗壁纸。 */
+:root.dark[data-whale-background] :is([data-workspace-landing], [data-right-sidebar-panel-card]) {
+  background-color: transparent;
+}
+
 :root.dark[data-whale-background] [data-shell-card] [data-tab-group-strip-id] {
   background-color: var(--tab-bar, var(--shell-frame));
 }

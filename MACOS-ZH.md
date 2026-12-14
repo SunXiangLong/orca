@@ -6,7 +6,7 @@
 
 - 在设置中选简体中文。沿用 Orca 内置翻译和已保存的语言选择。
 - 已安装「鲸鱼娘 · 深蓝玻璃」的 Mac 会沿用原设置。新设备可在插件中选择从本地目录安装 `examples/plugins/local.whale-background`，再在外观设置中选择深色模式与该主题，将背景不透明度调至 24%。
-- 背景贯穿侧栏、标题栏和单窗聊天区。窗口可见时循环播放，打开弹窗时显示静态图。系统减弱动态效果会停用视频，启用 Orca 减少视觉效果或把背景不透明度调到 100% 会隐藏壁纸。
+- 背景贯穿欢迎页、侧栏、标题栏和单窗聊天区。窗口可见时循环播放，打开弹窗时显示静态图。系统减弱动态效果会停用视频，启用 Orca 减少视觉效果或把背景不透明度调到 100% 会隐藏壁纸。
 - 构建固定不注入 PostHog 写入密钥和官方上报标识。远程模型、插件、用户主动发起的诊断和更新请求仍可联网。
 - 飞书桥接独立安装在用户数据目录。账号、会话、桥接配置与安装包都不提交到仓库。安装时仅替换应用本体，保留原应用备份，避免官方自动更新覆盖定制版。
 
@@ -26,7 +26,7 @@ git merge --no-edit upstream/main
 
 ## 本机打包
 
-使用项目指定的 Node 和 pnpm、Xcode 命令行工具及原生依赖。先用官方发布标签计算开发版基础版本，避免使用主线长期未变的 package.json 版本号。未提供标签时构建脚本保留上游默认行为。
+使用项目指定的 Node 和 pnpm、Xcode 命令行工具及支持 Rust 2024 的工具链（本次使用 Rust 1.99.1）。本地构建只打包当前架构，采用临时签名，未做 Apple 公证。先用官方发布标签计算开发版基础版本，避免使用主线长期未变的 package.json 版本号。未提供标签时构建脚本保留上游默认行为。
 
 ```sh
 export ORCA_BACKGROUND_LAUNCH=1
@@ -34,6 +34,7 @@ tags="$(git ls-remote --tags --refs upstream 'v[0-9]*')" &&
 versions="$(printf '%s\n' "$tags" | awk -F/ '{print $NF}' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$')" &&
 test -n "$versions" &&
 pnpm install --frozen-lockfile &&
+pnpm -C mobile install --frozen-lockfile &&
 ORCA_CODE_QUALITY_BASE=upstream/main timeout 900 pnpm check:changed &&
 ORCA_PUBLISHED_VERSIONS="$versions" CSC_IDENTITY_AUTO_DISCOVERY=false pnpm build:mac
 ```
