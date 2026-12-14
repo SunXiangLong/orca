@@ -1802,6 +1802,9 @@ body[data-modal-overlay-open]
 .theme-background-video[data-ready] {
   visibility: visible;
 }
+:root[data-whale-background] .theme-background-video:not([data-playing]) {
+  visibility: hidden;
+}
 .theme-background-video > video {
   width: 100%;
   height: 100%;
@@ -2140,6 +2143,21 @@ body[data-modal-overlay-open]
     [data-teammate-viewing-row]
   ) {
   background-color: var(--shell-frame);
+}
+
+/* 整窗共用 body 的背景，左右栏和标题栏只叠一层颜色，缩放或折叠时画面不会跳动。 */
+:root.dark[data-whale-background] {
+  --shell-frame: color-mix(in srgb, var(--sidebar) 52%, transparent);
+}
+
+:root.dark[data-whale-background]
+  [data-app-left-column]
+  :is(nav.bg-worktree-sidebar, [data-sidebar-content-shell], .titlebar-left) {
+  background-color: color-mix(in srgb, var(--worktree-sidebar) 52%, transparent);
+}
+
+:root.dark[data-whale-background] [data-shell-card] [data-tab-group-strip-id] {
+  background-color: var(--tab-bar, var(--shell-frame));
 }
 
 /* A short divider sits between two unselected, unhovered tabs only. It is the left tab's ::after, because the active slot's

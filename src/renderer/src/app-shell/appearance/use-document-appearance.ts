@@ -8,6 +8,7 @@ import { rebuildAllTerminalWebglRenderers } from '@/lib/pane-manager/pane-manage
 import { applyThemeBackground } from './theme-background'
 import { syncThemeBackgroundVideo } from './theme-background-video'
 import { usePrefersReducedMotion } from '../../hooks/theme/usePrefersReducedMotion'
+import { useWindowStreamVisible } from '../../lib/window-activity/use-window-stream-visibility'
 import { useWindowActive } from '../../lib/window-activity/use-window-active'
 import { tolerantPluginThemeBackgroundRegistration } from '../../../../shared/plugins/artifacts/plugin-theme-background'
 import {
@@ -121,22 +122,30 @@ export function useDocumentAppearance(): void {
   // Why gated: the image only shows through translucent terminals and chats, so otherwise it would
   // cost decode and switch terminals to transparent rendering for nothing.
   const paintsBackground = surfaceOpacity < 1 && !reduceEffects
+  const whaleBackground =
+    paintsBackground &&
+    !!themeBackground &&
+    pluginTheme?.id === 'plugin:local.whale-background/whale-dark'
   useEffect(() => {
     if (pluginThemesLoaded) {
+      // 仅深蓝玻璃主题贯穿侧栏和聊天区，其他插件沿用 Orca 默认对比度。
+      document.documentElement.toggleAttribute('data-whale-background', whaleBackground)
       applyThemeBackground(paintsBackground ? themeBackground : null, surfaceOpacity)
     }
-  }, [pluginThemesLoaded, paintsBackground, surfaceOpacity, themeBackground])
+  }, [pluginThemesLoaded, paintsBackground, surfaceOpacity, themeBackground, whaleBackground])
 
   const reduceMotion = usePrefersReducedMotion()
   const video =
     paintsBackground && !reduceMotion && themeBackground?.videoUrl ? themeBackground : null
-  // Why only while active: each frame costs a decode and a window composite, even unfocused.
   const windowActive = useWindowActive(video !== null)
+  // 切换侧栏焦点不应中断眨眼，窗口被遮挡或最小化时沿用视频流的暂停策略。
+  const windowVisible = useWindowStreamVisible()
+  const playing = whaleBackground ? windowVisible : windowActive
   useEffect(() => {
     if (pluginThemesLoaded) {
-      syncThemeBackgroundVideo(video, windowActive)
+      syncThemeBackgroundVideo(video, playing)
     }
-  }, [pluginThemesLoaded, video, windowActive])
+  }, [pluginThemesLoaded, video, playing])
 
   // Why after useAppThemePaint: a followed editor reads the colors it just painted. Built-in
   // choices resolve before the plugin list loads; a plugin choice follows the app until then.

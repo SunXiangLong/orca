@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "base": "dark",
+  "tokens": {
+    "--background": "#090c13",
+    "--foreground": "#f1f3fb",
+    "--card": "#181e2b",
+    "--popover": "#181e2b",
+    "--muted-foreground": "#bfc6d6",
+    "--primary": "#80a7f4",
+    "--primary-foreground": "#090c13",
+    "--muted": "#171e2c",
+    "--secondary": "#1c2331",
+    "--accent": "#222a3b",
+    "--border": "#354053",
+    "--sidebar": "#111724",
+    "--sidebar-accent": "#202b3e",
+    "--sidebar-border": "#293448",
+    "--worktree-sidebar": "#111724",
+    "--worktree-sidebar-foreground": "#dbe4f2",
+    "--worktree-sidebar-accent": "#202b3e",
+    "--worktree-sidebar-border": "#293448",
+    "--worktree-sidebar-section-divider": "#303e54",
+    "--worktree-sidebar-active": "#233149",
+    "--worktree-sidebar-active-border": "#475c7b",
+    "--tab-bar": "rgb(31 39 58 / 29%)",
+    "--tab-active": "#1c2537",
+    "--chat-user-message": "#1d2433"
+  },
+  "background": {
+    "path": "media/whale.webp",
+    "videoPath": "media/whale.mp4",
+    "position": "right",
+    "size": "cover",
+    "opacity": 0.56
+  }
+}

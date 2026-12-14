@@ -47,6 +47,9 @@ function createLayer(url: string): VideoLayer {
   video.preload = 'auto'
   // Why reveal on first frame: until then, and if the codec cannot play, the static image shows.
   video.addEventListener('loadeddata', () => layer.setAttribute('data-ready', ''), { once: true })
+  // 只有眨眼主题用播放状态切换睁眼图，普通主题暂停时保留当前帧。
+  video.addEventListener('playing', () => layer.setAttribute('data-playing', ''))
+  video.addEventListener('pause', () => layer.removeAttribute('data-playing'))
   const fail = (): void => {
     if (current?.video === video) {
       failedUrl = url

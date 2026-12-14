@@ -110,6 +110,26 @@
   );
 }
 
+/* 壁纸已有遮罩，单窗聊天不再叠加默认的八成底色，消息和代码块保留实底。 */
+:root.dark[data-whale-background]
+  :is(
+    [data-terminal-chat-pane]:not(.has-multiple-panes),
+    [data-structured-agent-session-overlay-tab-id],
+    [data-room-overlay-tab-id]
+  )
+  [data-native-chat-root]:not([data-native-chat-scheme='light']) {
+  background-color: transparent;
+
+  .native-chat-composer-gutter .native-chat-composer-card {
+    --chat-composer-surface: color-mix(
+      in srgb,
+      var(--card) calc(var(--orca-theme-background-surface-opacity) * 100%),
+      transparent
+    );
+    backdrop-filter: blur(2px);
+  }
+}
+
 [data-native-chat-scroll] {
   container: native-chat-scroll / inline-size;
 }

@@ -1,3 +1,5 @@
+> [macOS 中文个人定制版](./MACOS-ZH.md) · 基于 stablyai/orca 的非官方分支，包含深蓝玻璃主题和本机构建说明。
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

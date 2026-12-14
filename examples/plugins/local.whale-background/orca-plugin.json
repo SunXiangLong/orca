@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "whale-background",
+  "name": "鲸鱼娘 · 深蓝玻璃",
+  "version": "1.1.0",
+  "execution": "data",
+  "description": "深蓝工作台、右侧人脸取景和离线眨眼循环。",
+  "engines": { "orca": ">=1.4.254" },
+  "contributes": {
+    "themes": [
+      { "id": "whale-dark", "title": "鲸鱼娘 · 深蓝玻璃", "path": "themes/whale-dark.json" }
+    ]
+  },
+  "capabilities": []
+}

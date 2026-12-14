@@ -1,6 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import {
+  readPublishedVersionsFromEnv,
+  resolveDevChannelBaseVersion
+} from '../../release/versioning/dev-channel-base-version.mjs'
 
 export function createLocalBuildVersion(baseVersion, timestamp, commit) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(baseVersion)) {
@@ -22,9 +26,14 @@ export function getLocalBuildIdentity() {
   const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
     encoding: 'utf8'
   }).trim()
+  // 上游主线不会同步每个发布分支的版本号，本机包按已发布标签计算开发版本。
+  const versions = readPublishedVersionsFromEnv()
+  const base = versions.length
+    ? resolveDevChannelBaseVersion(packageJson.version, versions)
+    : packageJson.version
   return {
     commit,
-    version: createLocalBuildVersion(packageJson.version, Date.now(), commit)
+    version: createLocalBuildVersion(base, Date.now(), commit)
   }
 }
 
